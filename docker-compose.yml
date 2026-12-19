@@ -1,0 +1,35 @@
+services:
+  db:
+    image: postgres:19-alpine
+    container_name: stockpot_db
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?POSTGRES_USER must be set in .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in .env}
+      POSTGRES_DB: ${POSTGRES_DB:?POSTGRES_DB must be set in .env}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build: .
+    container_name: stock_pot_api
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: ${DATABASE_URL:?DATABASE_URL must be set in .env}
+      APP_NAME: ${APP_NAME:-Stock Pot API}
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      # Mounts your local src/ folder so code edits reflect immediately
+      - ./src:/app/src
+
+volumes:
+  postgres_data:
