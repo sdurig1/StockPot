@@ -11,7 +11,7 @@ engine = create_engine(settings.database_url, echo=False)
 # 2. Create a factory that creates individual database sessions
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
-# 3. Base class that your table models (in models/) will inherit from
+# 3. Base class that your table models (in models/) will inherit
 
 
 class Base(DeclarativeBase):

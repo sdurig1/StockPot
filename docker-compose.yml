@@ -30,6 +30,8 @@ services:
     volumes:
       # Mounts your local src/ folder so code edits reflect immediately
       - ./src:/app/src
+      - ./migrations:/app/migrations
+      - ./alembic.ini:/app/alembic.ini     
 
 volumes:
   postgres_data:

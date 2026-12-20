@@ -1,5 +1,5 @@
 # 1. Start from an official, lightweight Python base image
-FROM python:3.12-slim
+FROM python:3.14-slim
 
 # 2. Prevent Python from writing .pyc files and force logs to print immediately
 ENV PYTHONDONTWRITEBYTECODE=1 \
@@ -15,6 +15,8 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 # 5. Copy your application code into the container
 COPY src/ ./src/
+COPY migrations/ ./migrations/
+COPY alembic.ini .
 
 # 6. Expose port 8000 and start the FastAPI server
 EXPOSE 8000
