@@ -4,8 +4,11 @@ from sqlalchemy.orm import Session
 
 from stock_pot.config import settings
 from stock_pot.database import get_db
+from stock_pot.routers import pantry
 
 app = FastAPI(title=settings.app_name)
+
+app.include_router(pantry.router, prefix="/pantry", tags=["Pantry"])
 
 
 @app.get("/health")
