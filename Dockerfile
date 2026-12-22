@@ -17,6 +17,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY src/ ./src/
 COPY migrations/ ./migrations/
 COPY alembic.ini .
+COPY tests/ ./tests/
 
 # 6. Expose port 8000 and start the FastAPI server
 EXPOSE 8000

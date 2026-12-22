@@ -32,6 +32,7 @@ services:
       - ./src:/app/src
       - ./migrations:/app/migrations
       - ./alembic.ini:/app/alembic.ini     
+      - ./tests:/app/tests
 
 volumes:
   postgres_data:

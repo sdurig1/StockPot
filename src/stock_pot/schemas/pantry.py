@@ -60,6 +60,13 @@ class PantryItemUpdate(BaseModel):
                              max_length=PANTRY_UNIT_MAX_LEN)
     notes: str | None = Field(default=None, max_length=PANTRY_NOTES_MAX_LEN)
 
+    @field_validator("name", "location", "quantity", "unit", mode="before")
+    @classmethod
+    def reject_null(cls, value: Any) -> Any:
+        if value is None:
+            raise ValueError("Field cannot be null")
+        return value
+
     @field_validator("name", "location")
     @classmethod
     def clean_title_fields(cls, value: str | None) -> str | None:
