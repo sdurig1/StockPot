@@ -8,7 +8,12 @@ Defines the **Pydantic v2 data contracts** that control what data enters and lea
 * Serialize SQLAlchemy ORM objects (`from_attributes=True`) into clean JSON responses while hiding internal database details.
 
 ## Naming Convention
+### Database-Backed CRUD Resources
 * `*Base`: Shared fields and validation rules.
 * `*Create`: Payload required for `POST` requests.
 * `*Update`: All-optional fields (`| None`) for partial `PATCH` updates.
 * `*Response`: Output shape returned by the API, including database-generated `id` and timestamps.
+
+### Action & Calculation Endpoints (Non-Table)
+* `*Request`: Input parameters passed to an action or calculation endpoint (e.g., `ShoppingListRequest`).
+* `*Item` / `*Response`: Structured output objects returned by the calculation (e.g., `ShoppingListItem`, `ShoppingListResponse`).
